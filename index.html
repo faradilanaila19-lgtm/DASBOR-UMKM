@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Monev UMKM Aurora</title>
+<meta name="claude:search" content="Dashboard interaktif hasil monitoring dan evaluasi UMKM Naik Kelas Dinas Koperasi dan Usaha Mikro Kota Depok 2026. Ada slicer (kecamatan, jenis usaha, tahun program), scorecard omzet, tenaga kerja, perizinan, dan grafik batang serta garis. Mirip dashboard Excel atau Looker Studio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
+<style>
+/* Aurora glass: deep night gradient with blurred neon blobs, frosted cards, gradient numerals. */
+:root{
+  --bg:#f4f1ff; --bg2:#e9f3ff; --glass:rgba(255,255,255,.72); --glass-b:rgba(80,60,160,.16); --ink:#1b1740; --ink2:#5d5a85; --line:rgba(80,60,160,.2); --grid:rgba(80,60,160,.1);
+  --accent:#6a5cff; --chip:rgba(255,255,255,.7); --sh:rgba(90,70,200,.18); --hl:#ff6bd6; --cardink:#1b1740;
+  --s1:#6a5cff; --s2:#e8409f; --s3:#00a894; --s4:#f08a1c;
+  --a1:#6a5cff; --a2:#e8409f; --a3:#00a894; --a4:#2a9df4; --a5:#f08a1c; --a6:#8f5cff; --a7:#17a35f; --a8:#e5484d;
+  --b1:#c9c2ff; --b2:#ffb3e0; --b3:#8ff0df; --b4:#a8dcff;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --disp:"Sora","Manrope",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080a1f; --bg2:#10082b; --glass:rgba(255,255,255,.055); --glass-b:rgba(255,255,255,.13); --ink:#f1f0ff; --ink2:#a9a8cf; --line:rgba(255,255,255,.14); --grid:rgba(255,255,255,.08);
+  --accent:#8ea0ff; --chip:rgba(255,255,255,.07); --sh:rgba(0,0,0,.4); --hl:#ff6bd6; --cardink:#f1f0ff;
+  --s1:#8ea0ff; --s2:#ff6bd6; --s3:#2de2c4; --s4:#ffb454;
+  --a1:#8ea0ff; --a2:#ff6bd6; --a3:#2de2c4; --a4:#5ec8ff; --a5:#ffb454; --a6:#b48cff; --a7:#6bef9b; --a8:#ff7b86; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#080a1f; --bg2:#10082b; --glass:rgba(255,255,255,.055); --glass-b:rgba(255,255,255,.13); --ink:#f1f0ff; --ink2:#a9a8cf; --line:rgba(255,255,255,.14); --grid:rgba(255,255,255,.08);
+  --accent:#8ea0ff; --chip:rgba(255,255,255,.07); --sh:rgba(0,0,0,.4); --hl:#ff6bd6; --cardink:#f1f0ff;
+  --s1:#8ea0ff; --s2:#ff6bd6; --s3:#2de2c4; --s4:#ffb454;
+  --a1:#8ea0ff; --a2:#ff6bd6; --a3:#2de2c4; --a4:#5ec8ff; --a5:#ffb454; --a6:#b48cff; --a7:#6bef9b; --a8:#ff7b86; color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);background-image:radial-gradient(60vw 50vh at 8% -5%,color-mix(in srgb,var(--a6) 32%,transparent),transparent 70%),radial-gradient(55vw 45vh at 95% 8%,color-mix(in srgb,var(--a2) 24%,transparent),transparent 70%),radial-gradient(60vw 50vh at 50% 105%,color-mix(in srgb,var(--a3) 20%,transparent),transparent 70%);background-attachment:fixed;color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--glass-b);background:var(--glass);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 0 var(--a3);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a3) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+h1{margin:0;font-family:var(--disp);font-size:clamp(28px,5vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+h1 mark{background:linear-gradient(95deg,var(--a1),var(--a2) 55%,var(--a5));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.sub{color:var(--ink2);margin-top:12px;max-width:60ch;font-size:15px}
+.count{font-family:var(--disp);font-weight:700;font-size:14px;padding:12px 18px;border-radius:16px;white-space:nowrap;border:1px solid var(--glass-b);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px var(--sh)}
+.count::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a1));margin-right:10px;box-shadow:0 0 12px var(--a2)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--a4);outline-offset:2px}
+.panel,.ch,.card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 40px var(--sh)}
+.panel{border-radius:22px;padding:18px 20px}
+.slicers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 26px}
+.sl h3{margin:0 0 9px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink2);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:600;transition:all .15s}
+.chip:hover{border-color:var(--a1);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:linear-gradient(95deg,var(--a1),var(--a2));border-color:transparent;color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--a2) 45%,transparent)}
+.reset{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;border-radius:999px;font-weight:700}
+.reset:hover{border-color:var(--a2);color:var(--a2)}
+.slhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px 16px;flex-wrap:wrap}
+.slhead strong{font-family:var(--disp);font-size:15px}
+.slhead span{font-size:12.5px;color:var(--ink2);flex:1;min-width:200px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{--a:var(--a1);position:relative;overflow:hidden;border-radius:22px;padding:16px 18px;min-width:0;transition:transform .2s}
+.card::before{content:"";position:absolute;inset:-40% -30% auto auto;width:150px;height:150px;border-radius:50%;background:var(--a);opacity:.28;filter:blur(36px)}
+.card:nth-child(8n+1){--a:var(--a1)}.card:nth-child(8n+2){--a:var(--a2)}.card:nth-child(8n+3){--a:var(--a3)}.card:nth-child(8n+4){--a:var(--a4)}
+.card:nth-child(8n+5){--a:var(--a5)}.card:nth-child(8n+6){--a:var(--a6)}.card:nth-child(8n+7){--a:var(--a7)}.card:nth-child(8n+8){--a:var(--a8)}
+.card:hover{transform:translateY(-4px)}
+.card .lb{position:relative;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink2)}
+.card .v{position:relative;font-family:var(--disp);font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.035em;margin:8px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.card .v::after{content:"";display:block;width:34px;height:4px;border-radius:4px;background:var(--a);margin-top:8px;box-shadow:0 0 14px var(--a)}
+.card .d{position:relative;font-size:12px;color:var(--ink2);font-weight:500}
+.card .up,.card .down{color:var(--a);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.ch{border-radius:22px;padding:20px;min-width:0;grid-column:span 4;display:flex;flex-direction:column;gap:14px}
+.ch.w6{grid-column:span 6}.ch.w8{grid-column:span 8}.ch.w12{grid-column:span 12}
+.ch h2{margin:0;font-family:var(--disp);font-size:15px;font-weight:700;letter-spacing:-.02em}
+.ch .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.ch .hint{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--chip)}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.seg button[aria-pressed="true"]{background:linear-gradient(95deg,var(--a1),var(--a2));color:#fff}
+@media(max-width:1000px){.ch,.ch.w6,.ch.w8{grid-column:span 6}.ch.w12{grid-column:span 12}}
+@media(max-width:640px){.ch,.ch.w6,.ch.w8,.ch.w12{grid-column:span 12}}
+.hb{display:flex;flex-direction:column;gap:9px}
+.hr{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:10px;align-items:center;font-size:12.5px;font-weight:500;border:0;background:none;color:var(--ink);text-align:left;padding:2px 0;width:100%}
+.hr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .tr{height:10px;background:var(--grid);border-radius:999px;overflow:hidden}
+.hr .fl{height:100%;border-radius:999px;background-color:var(--s1);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.4));min-width:6px;transition:width .4s;box-shadow:0 0 12px color-mix(in srgb,currentColor 0%,transparent)}
+.hr .vl{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;min-width:62px;text-align:right}
+.hr.dim .nm,.hr.dim .vl{opacity:.4}.hr.dim .fl{opacity:.3}
+.hr.click{cursor:pointer}.hr.click:hover .nm{color:var(--a2)}
+svg{max-height:250px;display:block;margin:0 auto}
+svg text{font-family:var(--font);fill:var(--ink2);font-weight:600}
+svg .val{fill:var(--ink);font-weight:800}
+.empty{color:var(--ink2);padding:24px 0;text-align:center;font-weight:600}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:10px;font-size:12px;font-weight:700;opacity:0;transition:opacity .08s;max-width:240px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.foot{color:var(--ink2);font-size:12px;line-height:1.6;border:1px dashed var(--line);border-radius:16px;padding:14px 16px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover td{background:var(--grid)}
+.tbl{overflow-x:auto}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="live"><i></i>Data monev 2026 · Kota Depok</div>
+      <h1>Monev UMKM <mark>Naik Kelas</mark><br>2026</h1>
+      <div class="sub">Hasil monitoring dan evaluasi pelaku usaha binaan Dinas Koperasi dan Usaha Mikro Kota Depok. Pilih filter, semua angka dan grafik langsung ikut berubah.</div>
+    </div>
+    <div class="count" id="count" aria-live="polite">–</div>
+  </header>
+
+  <section class="panel" aria-label="Filter data">
+    <div class="slhead"><strong>Filter</strong><span>Boleh pilih banyak sekaligus. Klik batang di grafik kecamatan dan jenis usaha juga memfilter.</span><button class="reset" id="reset">Reset semua</button></div>
+    <div class="slicers" id="slicers"></div>
+  </section>
+
+  <section class="cards" id="cards" aria-label="Ringkasan"></section>
+
+  <section class="grid">
+    <div class="ch w8"><div class="hd"><div><h2>Omzet per tahun</h2><div class="hint" id="h-omzet"></div></div>
+      <div class="seg" id="seg-agg"><button data-v="sum" aria-pressed="true">Total</button><button data-v="med" aria-pressed="false">Median per UMKM</button></div></div>
+      <div id="c-omzet"></div></div>
+    <div class="ch"><div><h2>Tenaga kerja</h2><div class="hint">Total orang, 2023 sampai 2026</div></div><div id="c-tk"></div></div>
+
+    <div class="ch"><div><h2>UMKM per kecamatan</h2><div class="hint">Klik untuk memfilter</div></div><div id="c-kec"></div></div>
+    <div class="ch"><div><h2>Median omzet 2025 per kecamatan</h2><div class="hint">Nilai tengah, tidak terpengaruh usaha besar</div></div><div id="c-kecomz"></div></div>
+    <div class="ch"><div><h2>Jenis usaha</h2><div class="hint">Klik untuk memfilter</div></div><div id="c-jenis"></div></div>
+
+    <div class="ch"><div><h2>Tahun ikut program</h2><div class="hint">UMKM yang ikut lebih dari satu tahun dihitung di tiap tahunnya</div></div><div id="c-thn"></div></div>
+    <div class="ch"><div><h2>Kenaikan omzet per tahun</h2><div class="hint">Kisaran yang dilaporkan UMKM yang omzetnya naik</div></div><div id="c-rng"></div></div>
+    <div class="ch"><div><h2>Aset usaha</h2><div class="hint" id="h-aset"></div></div><div id="c-aset"></div></div>
+
+    <div class="ch w6"><div><h2>Pembinaan paling berpengaruh</h2><div class="hint">Persentase UMKM (boleh memilih lebih dari satu)</div></div><div id="c-pb"></div></div>
+    <div class="ch w6"><div><h2>Legalitas yang dimiliki</h2><div class="hint">Persentase UMKM</div></div><div id="c-iz"></div></div>
+
+    <div class="ch w6"><div><h2>Kanal penjualan</h2><div class="hint">Persentase UMKM</div></div><div id="c-ak"></div></div>
+    <div class="ch w6"><div><h2>Sumber tambahan modal</h2><div class="hint">Persentase UMKM</div></div><div id="c-sm"></div></div>
+
+    <div class="ch w6"><div><h2>Penggunaan tambahan modal</h2><div class="hint">Persentase UMKM</div></div><div id="c-pu"></div></div>
+    <div class="ch w6"><div><h2>10 kelurahan terbanyak</h2></div><div id="c-kel"></div></div>
+
+    <div class="ch w12"><div><h2>Rekap per kecamatan</h2><div class="hint">Mengikuti filter di atas</div></div><div class="tbl" id="c-tbl"></div></div>
+  </section>
+
+  <div class="foot">Sumber: Google Form Monev UMKM Naik Kelas 2026, 525 responden. Nama, nomor HP, alamat, dan foto tidak dimuat di dashboard ini. Omzet dan aset adalah isian mandiri dalam rupiah; beberapa usaha besar membuat nilai total jauh di atas kebanyakan UMKM, sehingga median ditampilkan sebagai pembanding. Isian bebas pada perizinan, sumber modal, dan pelatihan hanya dihitung bila cocok dengan pilihan baku formulir.</div>
+</div>
+<div id="tip"></div>
+
+<script>
+(function(){
+var DATA=[], F={k:new Set(),j:new Set(),y:new Set(),n:new Set(),ug:new Set(),pl:new Set()}, AGG='sum';
+var $=function(id){return document.getElementById(id)};
+var nf=new Intl.NumberFormat('id-ID');
+function rp(n){var a=Math.abs(n);
+  if(a>=1e12)return 'Rp '+(n/1e12).toLocaleString('id-ID',{maximumFractionDigits:2})+' T';
+  if(a>=1e9)return 'Rp '+(n/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';
+  if(a>=1e6)return 'Rp '+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';
+  if(a>=1e3)return 'Rp '+(n/1e3).toLocaleString('id-ID',{maximumFractionDigits:0})+' rb';
+  return 'Rp '+Math.round(n);}
+function med(a){if(!a.length)return 0;var s=a.slice().sort(function(x,y){return x-y}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function pct(a,b){return b?Math.round(a/b*1000)/10:0}
+function pf(x){return x.toLocaleString('id-ID',{maximumFractionDigits:1})+'%'}
+
+var YLAB=['≤2021','2022','2023','2024','2025','2026','Belum diisi'];
+function yb(r){var o=[];if(!r.y.length)return['Belum diisi'];r.y.forEach(function(v){o.push(v<=2021?'≤2021':String(v))});return o}
+
+var SL=[
+ {key:'k',title:'Kecamatan',opts:function(){return uniq(DATA.map(function(r){return r.k})).sort()},test:function(r,s){return s.has(r.k)}},
+ {key:'j',title:'Jenis usaha',opts:function(){return ['Makanan/Minuman','Kerajinan','Jasa','Fashion','Lainnya']},test:function(r,s){return s.has(r.j)}},
+ {key:'y',title:'Tahun mengikuti program',opts:function(){return YLAB},test:function(r,s){return yb(r).some(function(v){return s.has(v)})}},
+ {key:'n',title:'Omzet naik tiap tahun?',opts:function(){return ['Ya','Tidak']},test:function(r,s){return s.has(r.n)}},
+ {key:'ug',title:'Produk unggulan (menurut petugas)',opts:function(){return ['Ya','Tidak']},test:function(r,s){return s.has(r.ug)}},
+ {key:'pl',title:'Pernah ikut pelatihan?',opts:function(){return ['Ya','Tidak']},test:function(r,s){return s.has(r.pl)}}
+];
+function uniq(a){return Array.from(new Set(a))}
+function filtered(skip){return DATA.filter(function(r){return SL.every(function(s){return !F[s.key].size||s.test(r,F[s.key])})})}
+
+function buildSlicers(){
+  var h='';SL.forEach(function(s){h+='<div class="sl"><h3>'+s.title+'</h3><div class="chips">'+
+    s.opts().map(function(o){return '<button class="chip" data-k="'+s.key+'" data-v="'+o+'" aria-pressed="false">'+o+'</button>'}).join('')+'</div></div>'});
+  $('slicers').innerHTML=h;
+}
+function toggle(k,v){var s=F[k];s.has(v)?s['delete'](v):s.add(v);render()}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(c){toggle(c.dataset.k,c.dataset.v);return}
+  var r=e.target.closest('.hr.click');if(r){toggle(r.dataset.k,r.dataset.v);return}
+  var sg=e.target.closest('#seg-agg button');if(sg){AGG=sg.dataset.v;render()}
+});
+$('reset').onclick=function(){for(var k in F)F[k].clear();render()};
+
+/* tooltip */
+var tip=$('tip');
+document.addEventListener('mousemove',function(e){
+  var t=e.target.closest('[data-tip]');
+  if(!t){tip.style.opacity=0;return}
+  tip.textContent=t.getAttribute('data-tip');tip.style.opacity=1;
+  var x=e.clientX+14,y=e.clientY+14;if(x+250>innerWidth)x=e.clientX-250;
+  tip.style.left=x+'px';tip.style.top=y+'px'});
+
+/* charts */
+function hbar(el,items,o){o=o||{};
+  if(!items.length||!items.some(function(i){return i.v>0})){$(el).innerHTML='<div class="empty">Tidak ada data untuk filter ini</div>';return}
+  var mx=o.max||Math.max.apply(null,items.map(function(i){return i.v}))||1;
+  $(el).innerHTML='<div class="hb">'+items.map(function(i){
+    var cls='hr'+(o.k?' click':'')+(o.k&&F[o.k].size&&!F[o.k].has(i.key||i.l)?' dim':'');
+    var data=o.k?' data-k="'+o.k+'" data-v="'+(i.key||i.l)+'"':'';
+    return '<button class="'+cls+'"'+data+' data-tip="'+i.l+': '+(i.tip||i.t)+'"><span class="nm">'+i.l+'</span><span class="tr"><span class="fl" style="display:block;width:'+(i.v/mx*100)+'%;background:var('+(o.c||'--s1')+')"></span></span><span class="vl">'+i.t+'</span></button>'}).join('')+'</div>';
+}
+function cols(el,items,o){o=o||{};var W=360,H=210,pl=10,pr=10,pt=26,pb=28,n=items.length;
+  var mx=Math.max.apply(null,items.map(function(i){return i.v}))||1,iw=W-pl-pr,bw=Math.min(54,iw/n*.6),h=H-pt-pb;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(o.label||'')+'">';
+  [0,.5,1].forEach(function(f){var y=pt+h-h*f;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--grid)"/>'});
+  items.forEach(function(i,k){var cx=pl+iw/n*(k+.5),bh=Math.max(2,i.v/mx*h),y=pt+h-bh;
+    s+='<g data-tip="'+i.l+': '+i.tip+'"><rect x="'+(cx-iw/n/2)+'" y="'+pt+'" width="'+iw/n+'" height="'+h+'" fill="transparent"/>'+
+    '<path d="M'+(cx-bw/2)+' '+(pt+h)+'V'+(y+4)+'Q'+(cx-bw/2)+' '+y+' '+(cx-bw/2+4)+' '+y+'H'+(cx+bw/2-4)+'Q'+(cx+bw/2)+' '+y+' '+(cx+bw/2)+' '+(y+4)+'V'+(pt+h)+'Z" fill="var('+(o.c||'--s1')+')"/>'+
+    '<text class="val" x="'+cx+'" y="'+(y-6)+'" text-anchor="middle" font-size="11">'+i.t+'</text>'+
+    '<text x="'+cx+'" y="'+(H-9)+'" text-anchor="middle" font-size="11">'+i.l+'</text></g>'});
+  $(el).innerHTML=s+'</svg>';
+}
+function line(el,items,o){var W=360,H=210,pl=24,pr=24,pt=28,pb=28,n=items.length,iw=W-pl-pr,h=H-pt-pb;
+  var vs=items.map(function(i){return i.v}),mx=Math.max.apply(null,vs)||1,mn=Math.min.apply(null,vs),lo=Math.max(0,mn-(mx-mn)*1.2);if(mx===lo)lo=0;
+  var P=items.map(function(i,k){return [pl+(n>1?iw*k/(n-1):iw/2),pt+h-(i.v-lo)/(mx-lo||1)*h]});
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(o.label||'')+'">';
+  [0,.5,1].forEach(function(f){var y=pt+h-h*f;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--grid)"/>'});
+  s+='<path d="M'+P.map(function(p){return p[0]+' '+p[1]}).join('L')+'" fill="none" stroke="var('+o.c+')" stroke-width="3" stroke-linejoin="round"/>';
+  items.forEach(function(i,k){s+='<g data-tip="'+i.l+': '+i.tip+'"><circle cx="'+P[k][0]+'" cy="'+P[k][1]+'" r="14" fill="transparent"/><circle cx="'+P[k][0]+'" cy="'+P[k][1]+'" r="6" fill="var('+o.c+')" stroke="var(--bg)" stroke-width="2.5"/>'+
+    '<text class="val" x="'+P[k][0]+'" y="'+(P[k][1]-11)+'" text-anchor="middle" font-size="11">'+i.t+'</text><text x="'+P[k][0]+'" y="'+(H-9)+'" text-anchor="middle" font-size="11">'+i.l+'</text></g>'});
+  $(el).innerHTML=s+'</svg>';
+}
+function multi(el,rows,field,order,c){var n=rows.length;
+  var items=order.map(function(l){var c2=rows.filter(function(r){return r[field].indexOf(l)>-1}).length;return {l:l,v:c2,t:nf.format(c2)+' · '+pf(pct(c2,n)),tip:nf.format(c2)+' UMKM ('+pf(pct(c2,n))+')'}}).sort(function(a,b){return b.v-a.v});
+  hbar(el,items,{max:n,c:c})}
+
+function render(){
+  var R=filtered(),n=R.length;
+  document.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',F[b.dataset.k].has(b.dataset.v))});
+  $('count').textContent=nf.format(n)+' dari '+nf.format(DATA.length)+' UMKM';
+  if(!n){$('cards').innerHTML='<div class="card" style="grid-column:1/-1"><div class="empty">Tidak ada UMKM yang cocok dengan kombinasi filter ini. Klik Reset semua.</div></div>';
+    ['c-omzet','c-tk','c-kec','c-kecomz','c-jenis','c-thn','c-rng','c-aset','c-pb','c-iz','c-ak','c-sm','c-pu','c-kel','c-tbl'].forEach(function(i){$(i).innerHTML='<div class="empty">Tidak ada data</div>'});return}
+  var o=[0,1,2].map(function(i){return R.map(function(r){return r.o[i]})});
+  var tk=[0,1,2,3].map(function(i){return sum(R.map(function(r){return r.t[i]}))});
+  var g=sum(o[0])?(sum(o[2])-sum(o[0]))/sum(o[0])*100:0;
+  var nib=R.filter(function(r){return r.iz.indexOf('NIB')>-1}).length, ug=R.filter(function(r){return r.ug==='Ya'}).length, nk=R.filter(function(r){return r.n==='Ya'}).length;
+  var dtk=tk[3]-tk[0];
+  var cards=[
+   ['Jumlah UMKM',nf.format(n),pf(pct(n,DATA.length))+' dari seluruh responden'],
+   ['Total omzet 2025',rp(sum(o[2])),'Rata-rata '+rp(sum(o[2])/n)+' per UMKM'],
+   ['Median omzet 2025',rp(med(o[2])),'Nilai tengah per UMKM'],
+   ['Pertumbuhan omzet 2023–2025',(g>=0?'+':'')+pf(g),'<span class="'+(g>=0?'up':'down')+'">'+(g>=0?'▲':'▼')+'</span> total '+rp(sum(o[0]))+' → '+rp(sum(o[2]))],
+   ['Omzet naik tiap tahun',pf(pct(nk,n)),nf.format(nk)+' dari '+nf.format(n)+' UMKM'],
+   ['Tenaga kerja 2026',nf.format(tk[3]),'<span class="'+(dtk>=0?'up':'down')+'">'+(dtk>=0?'▲ +':'▼ ')+nf.format(dtk)+'</span> dari 2023 ('+nf.format(tk[0])+')'],
+   ['Memiliki NIB',pf(pct(nib,n)),nf.format(nib)+' UMKM'],
+   ['Produk unggulan',pf(pct(ug,n)),nf.format(ug)+' UMKM menurut petugas']];
+  $('cards').innerHTML=cards.map(function(c){return '<div class="card"><div class="lb">'+c[0]+'</div><div class="v">'+c[1]+'</div><div class="d">'+c[2]+'</div></div>'}).join('');
+
+  var f=AGG==='sum'?sum:med;
+  $('h-omzet').textContent=AGG==='sum'?'Jumlah omzet seluruh UMKM terpilih (rupiah)':'Omzet tengah satu UMKM (rupiah)';
+  cols('c-omzet',['2023','2024','2025'].map(function(l,i){var v=f(o[i]);return {l:l,v:v,t:rp(v),tip:rp(v)}}),{label:'Omzet per tahun'});
+  line('c-tk',['2023','2024','2025','2026'].map(function(l,i){return {l:l,v:tk[i],t:nf.format(tk[i]),tip:nf.format(tk[i])+' orang'}}),{c:'--s2',label:'Tenaga kerja'});
+  var as=[0,1,2,3].map(function(i){return R.map(function(r){return r.as[i]})});
+  $('h-aset').textContent=AGG==='sum'?'Total aset seluruh UMKM terpilih':'Aset tengah satu UMKM';
+  cols('c-aset',['2022','2023','2024','2025'].map(function(l,i){var v=f(as[i]);return {l:l,v:v,t:rp(v),tip:rp(v)}}),{c:'--s3',label:'Aset'});
+
+  // kecamatan (cross-filter: pakai semua filter selain kecamatan supaya batang lain tetap terlihat)
+  var KS=SL[0].opts(),Rk=DATA.filter(function(r){return SL.every(function(s){return s.key==='k'||!F[s.key].size||s.test(r,F[s.key])})});
+  hbar('c-kec',KS.map(function(k){var c=Rk.filter(function(r){return r.k===k}).length;return {l:k,v:c,t:nf.format(c)}}).sort(function(a,b){return b.v-a.v}),{k:'k'});
+  hbar('c-kecomz',KS.map(function(k){var m=med(R.filter(function(r){return r.k===k}).map(function(r){return r.o[2]}));return {l:k,v:m,t:rp(m)}}).filter(function(i){return R.some(function(r){return r.k===i.l})}).sort(function(a,b){return b.v-a.v}),{c:'--s2'});
+  var Rj=DATA.filter(function(r){return SL.every(function(s){return s.key==='j'||!F[s.key].size||s.test(r,F[s.key])})});
+  hbar('c-jenis',SL[1].opts().map(function(j){var c=Rj.filter(function(r){return r.j===j}).length;return {l:j,v:c,t:nf.format(c)}}),{k:'j'});
+  var Ry=DATA.filter(function(r){return SL.every(function(s){return s.key==='y'||!F[s.key].size||s.test(r,F[s.key])})});
+  cols('c-thn',YLAB.map(function(l){var c=Ry.filter(function(r){return yb(r).indexOf(l)>-1}).length;return {l:l.replace('Belum diisi','–'),v:c,t:nf.format(c),tip:nf.format(c)+' UMKM'+(l==='Belum diisi'?' (tahun tidak diisi)':'')}}),{label:'Tahun program'});
+  var RL=['5-25%','25-50%','50-100%','>100%'],withR=R.filter(function(r){return r.r});
+  hbar('c-rng',RL.map(function(l){var c=withR.filter(function(r){return r.r===l}).length;return {l:l.replace('-','–')+' per tahun',v:c,t:nf.format(c)+' · '+pf(pct(c,withR.length)),tip:nf.format(c)+' UMKM'}}),{max:withR.length||1,c:'--s4'});
+
+  multi('c-pb',R,'p',['Digital Marketing','Akses Pasar / Mitra','Legalitas Usaha','Logo dan Kemasan','Pencatatan Keuangan'],'--s1');
+  multi('c-iz',R,'iz',['NIB','Sertifikat Halal','PIRT','HKI Merek','NPWP','Akta Pendirian CV / PT','BPOM'],'--s2');
+  multi('c-ak',R,'a',['Jual langsung','Pre-Order','Media sosial','Reseller','Kemitraan','Marketplace','Retail modern'],'--s3');
+  multi('c-sm',R,'s',['Laba usaha diputar kembali','Keluarga','Pinjaman KUR / Bank','Koperasi','Investor / Mitra','Bantuan pemerintah'],'--s4');
+  multi('c-pu',R,'u',['Tambah stok barang','Beli alat / mesin','Perbaikan kemasan','Promosi','Buka cabang / tempat baru'],'--s1');
+  var kc={};R.forEach(function(r){kc[r.l]=(kc[r.l]||0)+1});
+  hbar('c-kel',Object.keys(kc).map(function(l){return {l:l,v:kc[l],t:nf.format(kc[l])}}).sort(function(a,b){return b.v-a.v}).slice(0,10),{c:'--s2'});
+
+  var rows=KS.map(function(k){var q=R.filter(function(r){return r.k===k});if(!q.length)return null;
+    var a=q.map(function(r){return r.o[2]});return [k,q.length,sum(a),med(a),sum(q.map(function(r){return r.t[3]})),pct(q.filter(function(r){return r.n==='Ya'}).length,q.length),pct(q.filter(function(r){return r.ug==='Ya'}).length,q.length)]}).filter(Boolean).sort(function(a,b){return b[1]-a[1]});
+  $('c-tbl').innerHTML='<table><thead><tr><th>Kecamatan</th><th>UMKM</th><th>Total omzet 2025</th><th>Median omzet 2025</th><th>Tenaga kerja 2026</th><th>Omzet naik</th><th>Unggulan</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+nf.format(r[1])+'</td><td>'+rp(r[2])+'</td><td>'+rp(r[3])+'</td><td>'+nf.format(r[4])+'</td><td>'+pf(r[5])+'</td><td>'+pf(r[6])+'</td></tr>'}).join('')+'</tbody></table>';
+  document.querySelectorAll('#seg-agg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===AGG)});
+}
+fetch('data.json').then(function(r){return r.json()}).then(function(d){DATA=d;buildSlicers();render()});
+})();
+</script>
+
+</body></html>
